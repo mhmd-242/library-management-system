@@ -24,21 +24,39 @@ class Books{
                 quantity = 0;
             }
         }
-
+        int getId(){
+          return ID;
+        }
+        string getTitle(){
+          return bookTitle;
+        }
+        string getAuthor(){
+          return bookAuthor;
+        }
+        int getQuantity(){
+          return quantity;
+        }
 };
 
-void mainMenu();
-void librarian();
-void student();
+void mainMenu(Books list[], int count);
+void librarian(Books list[], int count);
+void student(Books list[], int count);
+void displayBooks(Books list[], int count);
 
 int main(){
-    mainMenu();
-
+    int bookCount = 4;
+    Books booksList[4] = {
+      Books(101, "The C++ Programming Language","Bjarne Stroustrup", 5),
+      Books(102, "Clean Code", "Robert C. Martin", 3),
+      Books(103, "Introduction to Algorithms", "Thomas H. Cormen", 2),
+      Books(104, "Design Patterns", "Erich Gamma", 0)
+    };
+    mainMenu(booksList, bookCount);
 
     return 0;
 }
 
-void mainMenu(){
+void mainMenu(Books list[], int count){
     int mainMenuChoice = 0;
     
     do{
@@ -57,10 +75,10 @@ void mainMenu(){
         }
         switch(mainMenuChoice){
             case 1: 
-                librarian();
+                librarian(list, count);
                 break;
             case 2:
-                student();
+                student(list, count);
                 break;
             case 3:
                 break;
@@ -73,7 +91,7 @@ void mainMenu(){
     while(!(mainMenuChoice == 3));
 }
 
-void librarian(){
+void librarian(Books list[], int count){
   int librarianMenuChoice = 0;
 
   do{
@@ -100,7 +118,7 @@ void librarian(){
         cout << "Delete book" << endl;
         break;
       case 3:
-        cout << "Display all books" << endl;
+        displayBooks(list, count);
         break;
       case 4:
         cout << "View borrow records" << endl;
@@ -115,7 +133,7 @@ void librarian(){
   while(!(librarianMenuChoice == 5));
 }
 
-void student(){
+void student(Books list[], int count){
   int studentMenuChoice = 0;
 
   do{
@@ -137,7 +155,7 @@ void student(){
 
     switch(studentMenuChoice){
       case 1: 
-        cout << "Display all books" << endl;
+        displayBooks(list, count);
         break;
       case 2:
         cout << "Search for a book" << endl;
@@ -155,4 +173,29 @@ void student(){
     }
   }
   while(!(studentMenuChoice == 5));
+}
+void displayBooks(Books list[], int count){
+  cout << string(85, '=') << endl;
+  cout << left << setw(6) << "ID"
+       << left << setw(32) << "Title"
+       << left << setw(22) << "Author"
+       << left << setw(10) << "Quantity"
+       << left << setw(15) << "Status"
+       << endl;
+  cout << string(85, '-')<< endl;
+
+  for(int i = 0; i < count; i++){
+    cout << left << setw(6) << list[i].getId();
+    cout << left << setw(32) << list[i].getTitle();
+    cout << left << setw(22) << list[i].getAuthor();
+    cout << left << setw(10) << list[i].getQuantity();
+    
+    if(list[i].getQuantity() > 0){
+      cout << left << setw(15) << "Available" << endl;
+    }
+    else{
+      cout << left << setw(15) << "Not available" << endl;
+    }
+  }
+  cout << string(85, '=') << endl;
 }

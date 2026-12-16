@@ -1,4 +1,5 @@
 #include "Book.h"
+#include "BorrowRecord.h"
 #include "Library.h"
 #include <vector>
 
@@ -11,8 +12,9 @@ int main() {
         Books(103, "Introduction to Algorithms", "Thomas H. Cormen", 2),
         Books(104, "Design Patterns", "Erich Gamma", 0)
     };
+    vector<BorrowRecord> borrowRecords;
 
-    mainMenu(booksList);
+    mainMenu(booksList, borrowRecords);
 
     return 0;
 }

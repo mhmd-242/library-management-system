@@ -1,6 +1,6 @@
 # Library Management System
 
-A simple console-based Library Management System written in C++.
+A simple console-based Library Management System written in C++ for our Computer Programming II group assignment.
 
 ## Features
 

@@ -1,0 +1,31 @@
+# Library Management System
+
+A simple console-based Library Management System written in C++.
+
+## Features
+
+### Librarian Menu
+- Add a new book
+- Delete a book (blocked if the book is currently borrowed)
+- Display all books
+- View borrow records
+
+### Student Menu
+- Display all books
+- Search for a book by ID, title, or author (case-insensitive)
+- Borrow a book
+- Return a book with overdue fine calculation (7 days allowed, 5 ETB per overdue day)
+
+## Project Structure
+
+- `src/main.cpp`: Entry point with sample books and borrow records list
+- `src/Book.h` / `src/Book.cpp`: `Books` class definition and implementation
+- `src/BorrowRecord.h` / `src/BorrowRecord.cpp`: `BorrowRecord` class for tracking borrows and fines
+- `src/Library.h` / `src/Library.cpp`: Menus, input helpers, and library operations
+
+## How to Compile and Run
+
+```bash
+g++ -std=c++17 src/main.cpp src/Book.cpp src/BorrowRecord.cpp src/Library.cpp -o library
+./library
+```

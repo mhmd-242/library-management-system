@@ -14,6 +14,9 @@ int main() {
     };
     vector<BorrowRecord> borrowRecords;
 
+    loadBooks(booksList);
+    loadBorrowRecords(borrowRecords);
+
     mainMenu(booksList, borrowRecords);
 
     return 0;

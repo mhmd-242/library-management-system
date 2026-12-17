@@ -20,5 +20,9 @@ void searchBooks(const std::vector<Books>& list);
 void borrowBook(std::vector<Books>& list, std::vector<BorrowRecord>& records);
 void returnBook(std::vector<Books>& list, std::vector<BorrowRecord>& records);
 void displayBorrowRecords(const std::vector<BorrowRecord>& records);
+void saveBooks(const std::vector<Books>& list);
+void loadBooks(std::vector<Books>& list);
+void saveBorrowRecords(const std::vector<BorrowRecord>& records);
+void loadBorrowRecords(std::vector<BorrowRecord>& records);
 
 #endif

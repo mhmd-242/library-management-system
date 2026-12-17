@@ -2,6 +2,8 @@
 #include <cctype>
 #include <iomanip>
 #include <iostream>
+#include <fstream>
+#include <limits>
 
 using namespace std;
 
@@ -230,6 +232,9 @@ void addBook(vector<Books> &list)
 
     Books newBook(id, title, author, quantity);
     list.push_back(newBook);
+
+    saveBooks(list);
+
     cout << "Book added successfully!" << endl;
 }
 
@@ -265,6 +270,9 @@ void deleteBook(vector<Books> &list, const vector<BorrowRecord> &records)
     }
 
     list.erase(list.begin() + bookIndex);
+
+    saveBooks(list);
+
     cout << "Book deleted successfully!" << endl;
 }
 
@@ -399,6 +407,9 @@ void borrowBook(vector<Books> &list, vector<BorrowRecord> &records)
     BorrowRecord newRecord(studentId, bookId, list[bookIndex].getTitle());
     records.push_back(newRecord);
 
+    saveBooks(list);
+    saveBorrowRecords(records);
+
     cout << "Book borrowed successfully!" << endl;
     cout << "Book: " << list[bookIndex].getTitle() << endl;
     cout << "Please return within " << ALLOWED_BORROW_DAYS
@@ -469,6 +480,9 @@ void returnBook(vector<Books> &list, vector<BorrowRecord> &records)
         }
     }
 
+    saveBooks(list);
+    saveBorrowRecords(records);
+
     cout << "Book returned successfully!" << endl;
     if (overdueDays > 0)
     {
@@ -521,4 +535,127 @@ void displayBorrowRecords(const vector<BorrowRecord> &records)
         }
     }
     cout << string(90, '=') << endl;
+}
+
+void saveBooks(const vector<Books>& list) {
+    ofstream file("books.txt");
+
+    if (!file) {
+        cout<< "Error opening books file!" <<endl;
+        return;
+    }
+
+    for (size_t i = 0; i < list.size(); i++) {
+        file << list[i].getId() <<endl;
+        file << list[i].getTitle() <<endl;
+        file << list[i].getAuthor() <<endl;
+        file << list[i].getQuantity() <<endl;
+    }
+
+    file.close();
+
+    cout<< "Books saved successfully!" <<endl;
+
+}
+
+void loadBooks(vector<Books>& list) {
+    ifstream file("books.txt");
+
+    if (!file) {
+        cout<< "No saved book file found. Using default books." <<endl;
+        return;
+    }
+
+    list.clear();
+
+    int id;
+    string title;
+    string author;
+    int quantity;
+
+    while(file >> id) {
+        file.ignore();
+
+        getline(file, title);
+        getline(file, author);
+
+        file >> quantity;
+        file.ignore();
+
+        Books newBook(id, title, author, quantity);
+        list.push_back(newBook);
+    }
+
+    file.close();
+
+    cout<< "Books loaded successfully!" <<endl;
+}
+
+void saveBorrowRecords(const vector<BorrowRecord>& records) {
+    ofstream file("borrowRecords.txt");
+
+    if(!file) {
+        cout<< "Error opening borrowing records file!" <<endl;
+        return;
+    }
+
+    for (size_t i = 0; i < records.size(); i++) {
+        file << records[i].getStudentId() <<endl;
+        file << records[i].getBookId() <<endl;
+        file << records[i].getBookTitle() <<endl;
+        file << records[i].getDaysKept() <<endl;
+        file << records[i].getFine() <<endl;
+        file << records[i].getIsReturned() <<endl;
+    }
+
+    file.close();
+
+    cout<< "Borrowing records saved successfully!" <<endl;
+}
+
+void loadBorrowRecords(vector<BorrowRecord>& records) {
+    ifstream file("borrowRecords.txt");
+
+    if(!file) {
+        cout<< "No saved borrowing records found!" <<endl;
+        return;
+    }
+
+    records.clear();
+
+    string studentId;
+    int bookId;
+    string bookTitle;
+    int daysKept;
+    double fine;
+    int returned;
+
+    while (getline(file, studentId)) {
+        if (!(file >> bookId)) {
+            break;
+        }
+
+        file.ignore(numeric_limits<streamsize>::max(), '\n');
+
+        if (!getline(file, bookTitle)) {
+            break;
+        }
+        if (!(file >> daysKept >> fine >> returned)) {
+            break;
+        }
+
+        file.ignore(numeric_limits<streamsize>::max(), '\n');
+
+        BorrowRecord record(studentId, bookId, bookTitle);
+
+        record.setDaysKept(daysKept);
+        record.setFine(fine);
+        record.setIsReturned(returned != 0);
+
+        records.push_back(record);
+    }
+
+    file.close();
+
+    cout<< "Borrowing records loaded successfully!" <<endl;
 }

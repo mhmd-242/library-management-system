@@ -12,6 +12,7 @@ std::string toLowerCase(std::string text);
 
 void mainMenu(std::vector<Books>& list, std::vector<BorrowRecord>& records);
 void librarian(std::vector<Books>& list, std::vector<BorrowRecord>& records);
+bool librarianLogin();
 void student(std::vector<Books>& list, std::vector<BorrowRecord>& records);
 void displayBooks(const std::vector<Books>& list);
 void addBook(std::vector<Books>& list);

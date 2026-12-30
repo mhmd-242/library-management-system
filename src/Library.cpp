@@ -9,6 +9,8 @@ using namespace std;
 
 const int ALLOWED_BORROW_DAYS = 7;
 const double FINE_PER_DAY = 5.0; // 5 ETB per overdue day
+const string LIBRARIAN_PASSWORD = "3434";
+const int MAX_LOGIN_ATTEMPTS = 3;
 
 int getIntInput()
 {
@@ -54,6 +56,29 @@ string toLowerCase(string text)
     return text;
 }
 
+bool librarianLogin()
+{
+    for (int attemptsLeft = MAX_LOGIN_ATTEMPTS; attemptsLeft > 0; attemptsLeft--)
+    {
+        string input = getLineInput("Enter librarian password: ");
+
+        if (input == LIBRARIAN_PASSWORD)
+        {
+            cout << "Login successful!" << endl;
+            return true;
+        }
+
+        int remaining = attemptsLeft - 1;
+        if (remaining > 0)
+        {
+            cout << "Incorrect password! " << remaining << " attempt(s) left." << endl;
+        }
+    }
+
+    cout << "Too many failed attempts. Returning to main menu." << endl;
+    return false;
+}
+
 void mainMenu(vector<Books> &list, vector<BorrowRecord> &records)
 {
     int mainMenuChoice = 0;
@@ -71,7 +96,10 @@ void mainMenu(vector<Books> &list, vector<BorrowRecord> &records)
         switch (mainMenuChoice)
         {
         case 1:
-            librarian(list, records);
+            if (librarianLogin())
+            {
+                librarian(list, records);
+            }
             break;
         case 2:
             student(list, records);
@@ -538,7 +566,7 @@ void displayBorrowRecords(const vector<BorrowRecord> &records)
 }
 
 void saveBooks(const vector<Books>& list) {
-    ofstream file("books.txt");
+    ofstream file("data/books.txt");
 
     if (!file) {
         cout<< "Error opening books file!" <<endl;
@@ -559,7 +587,7 @@ void saveBooks(const vector<Books>& list) {
 }
 
 void loadBooks(vector<Books>& list) {
-    ifstream file("books.txt");
+    ifstream file("data/books.txt");
 
     if (!file) {
         cout<< "No saved book file found. Using default books." <<endl;
@@ -574,13 +602,13 @@ void loadBooks(vector<Books>& list) {
     int quantity;
 
     while(file >> id) {
-        file.ignore();
+        file.ignore(numeric_limits<streamsize>::max(), '\n');
 
         getline(file, title);
         getline(file, author);
 
         file >> quantity;
-        file.ignore();
+        file.ignore(numeric_limits<streamsize>::max(), '\n');
 
         Books newBook(id, title, author, quantity);
         list.push_back(newBook);
@@ -592,7 +620,7 @@ void loadBooks(vector<Books>& list) {
 }
 
 void saveBorrowRecords(const vector<BorrowRecord>& records) {
-    ofstream file("borrowRecords.txt");
+    ofstream file("data/borrow_records.txt");
 
     if(!file) {
         cout<< "Error opening borrowing records file!" <<endl;
@@ -614,7 +642,7 @@ void saveBorrowRecords(const vector<BorrowRecord>& records) {
 }
 
 void loadBorrowRecords(vector<BorrowRecord>& records) {
-    ifstream file("borrowRecords.txt");
+    ifstream file("data/borrow_records.txt");
 
     if(!file) {
         cout<< "No saved borrowing records found!" <<endl;

@@ -268,41 +268,70 @@ void addBook(vector<Books> &list)
 
 void deleteBook(vector<Books> &list, const vector<BorrowRecord> &records)
 {
-    cout << "Enter Book ID to delete: ";
-    int id = getIntInput();
+  cout << "Enter Book ID to delete: ";
+  int id = getIntInput();
 
-    int bookIndex = -1;
-    for (size_t i = 0; i < list.size(); i++)
+  int bookIndex = -1;
+  for (size_t i = 0; i < list.size(); i++)
+  {
+    if (list[i].getId() == id)
     {
-        if (list[i].getId() == id)
-        {
-            bookIndex = static_cast<int>(i);
-            break;
-        }
+      bookIndex = static_cast<int>(i);
+      break;
+    }
+  }
+
+  if (bookIndex == -1)
+  {
+    cout << "Book not found." << endl;
+    return;
+  }
+
+  // Do not delete a book that is currently borrowed and not yet returned
+  for (size_t i = 0; i < records.size(); i++)
+  {
+    if (records[i].getBookId() == id && !records[i].getIsReturned())
+    {
+      cout << "Cannot delete this book because it is currently borrowed." << endl;
+      return;
+    }
+  }
+
+  cout << "\nBook to delete:" << endl;
+  cout << "ID: " << list[bookIndex].getId() << endl;
+  cout << "Title: " << list[bookIndex].getTitle() << endl;
+  cout << "Author: " << list[bookIndex].getAuthor() << endl;
+  cout << "Quantity: " << list[bookIndex].getQuantity() << endl;
+
+  while (true)
+  {
+    string confirm = toLowerCase(getLineInput("Are you sure you want to delete this book? (y/n): "));
+
+    if (!cin)
+    {
+      cout << "\nDeletion cancelled." << endl;
+      return;
     }
 
-    if (bookIndex == -1)
+    if (confirm == "y")
     {
-        cout << "Book not found." << endl;
-        return;
+      list.erase(list.begin() + bookIndex);
+      saveBooks(list);
+      cout << "Book deleted successfully!" << endl;
+      return;
     }
-
-    // Do not delete a book that is currently borrowed and not yet returned
-    for (size_t i = 0; i < records.size(); i++)
+    else if (confirm == "n")
     {
-        if (records[i].getBookId() == id && !records[i].getIsReturned())
-        {
-            cout << "Cannot delete this book because it is currently borrowed." << endl;
-            return;
-        }
+      cout << "Deletion cancelled." << endl;
+      return;
     }
-
-    list.erase(list.begin() + bookIndex);
-
-    saveBooks(list);
-
-    cout << "Book deleted successfully!" << endl;
+    else
+    {
+      cout << "Invalid input! Please enter y or n." << endl;
+    }
+  }
 }
+
 
 void searchBooks(const vector<Books> &list)
 {

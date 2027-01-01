@@ -5,6 +5,7 @@ A simple console-based Library Management System written in C++ for our Computer
 ## Features
 
 ### Librarian Menu
+- Login-protected librarian access
 - Add a new book
 - Delete a book (blocked if the book is currently borrowed)
 - Display all books
@@ -21,7 +22,9 @@ A simple console-based Library Management System written in C++ for our Computer
 - `src/main.cpp`: Entry point with sample books and borrow records list
 - `src/Book.h` / `src/Book.cpp`: `Books` class definition and implementation
 - `src/BorrowRecord.h` / `src/BorrowRecord.cpp`: `BorrowRecord` class for tracking borrows and fines
-- `src/Library.h` / `src/Library.cpp`: Menus, input helpers, and library operations
+- `src/Library.h` / `src/Library.cpp`: Menus, input helpers, file persistence, and library operations
+- `data/books.txt`: Stored book records
+- `data/borrow_records.txt`: Stored borrow history records
 
 ## How to Compile and Run
 
